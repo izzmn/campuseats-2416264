@@ -14,9 +14,13 @@ function MenuItemCard({ item, onAdd }) {
 
   return (
     <article className="card menu-card">
-      <div className="thumb" aria-hidden="true">
-        {item.name.charAt(0)}
-      </div>
+      {item.photoUrl ? (
+        <img className="photo" src={item.photoUrl} alt={item.name} />
+      ) : (
+        <div className="thumb" aria-hidden="true">
+          {item.name?.[0]?.toUpperCase() || item.name.charAt(0)}
+        </div>
+      )}
       <p className="tag">{item.category}</p>
       <p className="badge" aria-label={`Spice level: ${spiceLevel}`}>
         Spice: {spiceLevel}

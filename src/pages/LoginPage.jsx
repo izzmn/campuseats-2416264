@@ -19,7 +19,7 @@ function LoginPage() {
     setError('')
     setBusy(true)
     try {
-      await login(email, password)
+      await login({ email, password })
       navigate(goTo, { replace: true })
     } catch (err) {
       setError(authErrorMessage(err))

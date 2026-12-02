@@ -91,8 +91,12 @@ function VendorPage() {
   }
 
   // Each cart line must know its vendor, so orders can be split per vendor.
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
-
+const items = menu.map((item) => ({
+  ...item,
+  vendorId: vendor.id,
+  vendorName: vendor.name,
+  vendorOwnerUid: vendor.ownerUid,
+}))
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
@@ -111,6 +115,8 @@ function VendorPage() {
       )}
     </section>
   )
+
+  
 }
 
 export default VendorPage

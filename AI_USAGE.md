@@ -48,3 +48,14 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I kept, changed or rejected, and why: i kept the Firestore services (vendors.js, orders.js, userPrefs.js) and live listener hooks, while keeping my existing Route B setup and spice filter feature. i rejected pasting whole multi-file blocks into index.css so i wouldn't overwrite the existing styling, and only added the needed .status-steps and .order-actions CSS rules.
 
 - One thing the AI got wrong and how I fixed it: AI mixed code from different files together (causing JSX to end up in index.css and orders.js) and missed importing updateDoc and deleteDoc in orders.js. i fixed it by separating the code into their own clean files, restoring index.css with git, and adding the missing Firestore imports in orders.js.
+
+## Week 7
+- Tools used: Gemini
+- What I asked: How to structure firestore.rules for users, vendors, menu, orders, and my personal userPrefs/{uid} spice-level preference collection, and how to test allowed and denied requests in the Firebase Rules Playground. 
+How to troubleshoot checkout errors (undefined vendorId and Missing or insufficient permissions on vendorOwnerUid) when placing a test order for my shop (2416264-cake-izzmn).
+How to organize the Milestone 2 report in README.md with all seven docs/m2/*.jpeg screenshots and draft the Week 7 answers in REFLECTION.md
+
+- What I kept or changed: Kept the match /userPrefs/{uid} security rule, the VendorPage.jsx fix attaching vendorId and vendorOwnerUid to cart items, and the MenuManager.jsx spice-level selector (None, Mild, Medium, Spicy).
+Changed my users/{uid} document directly in the Firebase Console (role set to vendor, matching ownerUid on vendors/2416264-cake-izzmn) to capture the live vendor dashboard screenshot (fig-1-3-vendor-dashboard.jpeg)
+
+- One thing the AI got wrong: When providing the combined README.md Markdown template, the AI did not escape the inner triple-backtick code blocks, which caused the chat interface to split the code block early so copying it only pasted the first 19 lines. I caught this in VS Code Markdown Preview and had to paste the remaining sections wrapped in a four-backtick fence.

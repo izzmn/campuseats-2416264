@@ -26,7 +26,11 @@ function RegisterPage() {
     setError('')
     setBusy(true)
     try {
-      await register(values.name.trim(), values.email, values.password)
+await register({
+  name: values.name.trim(),
+  email: values.email,
+  password: values.password,
+})
       navigate(location.state?.from ?? '/', { replace: true })
     } catch (err) {
       setError(authErrorMessage(err))
