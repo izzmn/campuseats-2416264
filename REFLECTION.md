@@ -48,3 +48,22 @@ orders- only student that placed the order studentUid,vendor who owns the stall 
 match /vendors/{vendorId}/menu/{itemId}
 google server will evaluate 
 vendorOwner(vendorId) == request.auth.uid || isAdmin() every request before modifying data
+
+## Week 8 reflection
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+i, `src/__tests__/validation.test.js` (`validateCheckout`)**: Checks that a complete, valid order (`name`, `mahallah`, `pickupTime: '12:30'`) returns an empty errors object, that blank fields return errors for all three keys (`name`, `mahallah`, `pickupTime`), and that an out-of-hours pickup time (`'23:15'`) triggers an error matching `/between/`. It would catch broken form validation logic, missing required-field checks, or wrong opening-hours comparisons allowing late-night orders through.
+ii, **`src/__tests__/ProtectedRoute.test.jsx`**: Checks that protected routes properly handle authenticated vs. unauthenticated access (redirecting guests away from protected pages while allowing signed-in users through). It would catch a broken auth guard that accidentally leaks private pages like `/orders` or `/dashboard` to signed-out users, or blocks logged-in users from accessing them.
+iii, **`src/__tests__/MenuItemCard.test.jsx`**: Checks that the card displays the item name and price formatted to two decimal places (`RM 7.50`), calls `onAdd` with the item when **Add to cart** is clicked, and disables the button when `available` is `false` (**Sold out**). It would catch formatting bugs (e.g. `RM 7.5`), broken click handlers that fail to add items to the cart, or allowing users to order out-of-stock items.
+vi, **`src/__tests__/features.test.js` (Spice-level badge & filter)**: Checks that `getSpiceBadgeLabel` and `filterItemsByMaxSpice` correctly label items and filter menus up to the selected maximum spice level, and safely handle edge cases like `null`, `undefined`, or unrecognized spice strings (defaulting them to `'none'`). It would catch crashes on menu items missing a `spiceLevel` field or incorrect filtering that shows spicier items than the user selected.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+i, Built the production bundle with `npm run build` (`vite build`), confirming lazy-loaded route chunks (`DashboardPage`, `AdminPage`, `SeedPage`) were split into separate JS files in `dist/`.
+ii, Added `"deploy": "npm run build && firebase deploy"` to `package.json` and ran `npm run deploy` to upload both the Hosting app and `firestore.rules`.
+iii, Checked Firebase Console -> **Authentication ->  Settings ->  Authorized domains** to confirm `campuseats-2416264.web.app` was listed for Google Sign-In.
+v, Verified the SPA rewrite by opening `https://campuseats-2416264.web.app/orders` directly in a new tab and refreshing.
+* Live URL: `https://campuseats-2416264.web.app`
+* One problem I hit and its fix: Before deploying and running tests, my `vite build` failed with a syntax error in `src/context/CartProvider.jsx` (a missing closing `}, [setCart])` on the `clearCart` `useCallback` before `useMemo`), and `CheckoutForm.jsx` still called the old deleted `validate(values)` function instead of `validateCheckout(values)`. In Vitest, `@testing-library/user-event` was also missing, causing `Counter.test.jsx` to fail to resolve the import. I fixed the missing callback closure in `CartProvider.jsx`, updated `CheckoutForm.jsx` to call `validateCheckout(values)`, and installed `@testing-library/user-event` as a dev dependency so both `npm run build` and `npm run test:run` passed cleanly before deploying.
+
+3. One decision from wwek 5-8 you would make differently now and why
+I will extract pure business logic (like `validateCheckout` and the spice-level helpers in `src/features.js`) into standalone JavaScript files from the very beginning instead of writing them directly inside React components like `CheckoutForm.jsx` and `MenuList.jsx`. Doing that upfront would have made the code much easier to read, reuse, and unit test with Vitest without needing to refactor components later—and I would also run `npm run build` and the React DevTools Profiler right after implementing context providers (`CartProvider`) so performance and syntax issues are caught immediately rather than piling up in Week 8.
+

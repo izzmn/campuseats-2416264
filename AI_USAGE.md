@@ -59,3 +59,11 @@ How to organize the Milestone 2 report in README.md with all seven docs/m2/*.jpe
 Changed my users/{uid} document directly in the Firebase Console (role set to vendor, matching ownerUid on vendors/2416264-cake-izzmn) to capture the live vendor dashboard screenshot (fig-1-3-vendor-dashboard.jpeg)
 
 - One thing the AI got wrong: When providing the combined README.md Markdown template, the AI did not escape the inner triple-backtick code blocks, which caused the chat interface to split the code block early so copying it only pasted the first 19 lines. I caught this in VS Code Markdown Preview and had to paste the remaining sections wrapped in a four-backtick fence.
+
+## Week 8
+- Tools used: Gemini
+- What I asked: Help verifying React DevTools Profiler optimization results and `vite build` lazy-loaded chunks; refactoring `CheckoutForm.jsx` to use `validateCheckout` from `src/validation.js',  verifying Firebase Hosting deployment, Authorized domains, and the Figure 4.2 Hosting console screenshot; and drafting the Week 8 reflection.
+
+- What I kept or changed: kept the `validateCheckout` refactor, the Vitest unit tests, and the pure spice-level badge/filter helpers in `src/features.js` with edge-case tests
+
+- One thing the AI got wrong: - When troubleshooting `Counter.test.jsx`, the AI initially missed that the file wasn't saving/had a stray syntax error and later had to be redirected when I pasted the Firebase Build instead of hosting

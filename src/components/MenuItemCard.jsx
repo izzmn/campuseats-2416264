@@ -1,3 +1,6 @@
+import { memo } from 'react'
+// …the component stays the same…
+
 export function getItemSpiceLevel(item) {
   if (item.spiceLevel) return item.spiceLevel
   const text = `${item.name ?? ''} ${item.category ?? ''} ${item.description ?? ''}`.toLowerCase()
@@ -35,4 +38,4 @@ function MenuItemCard({ item, onAdd }) {
   )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)

@@ -1,6 +1,7 @@
 import MenuItemCard, { getItemSpiceLevel } from './MenuItemCard.jsx'
 import SpiceFilterBar, { isItemWithinMaxSpice } from './SpiceFilterBar.jsx'
 import { useCart } from '../hooks/useCart.js'
+import { filterItemsByMaxSpice } from '../features.js'
 
 // MenuList gets addToCart from context instead of an onAdd prop.
 function MenuList({ items, maxSpice = 'Any', onSpiceChange, isGuest = true }) {
